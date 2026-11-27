@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prompt Lens · 提示词反提取</title>
+<meta name="description" content="Prompt Lens 提示词反提取：给一张照片、一段视频或一条视频链接，逐帧反推出能直接拿去生成的提示词——主体、服装配饰、场景、光线、运镜逐项拆清，看不清的标推测、不编造。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prompt Lens">
+<meta property="og:title" content="Prompt Lens · 提示词反提取">
+<meta property="og:description" content="给一张照片、一段视频或一条视频链接，逐帧反推出能直接拿去生成的提示词。主体、服装配饰、场景、光线、运镜逐项拆清。">
+<meta property="og:url" content="https://yujiajia1230.github.io/prompt-extractor/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Prompt Lens · 提示词反提取">
+<meta name="twitter:description" content="给一张照片、一段视频或一条视频链接，逐帧反推出能直接拿去生成的提示词。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2314110E'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23E0492B' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23E8A33D'/%3E%3C/svg%3E">
 <style>
 :root{
 --room:#14110E; --room2:#1D1915; --panel:#211C17; --edge:#3B342A;
@@ -86,18 +96,18 @@ footer{margin-top:56px;border-top:1px solid var(--edge);padding-top:16px;display
 
 <section>
 <div class="station-head"><span class="station-no">No.1</span><h2>装片</h2><span class="station-note">照片 / 视频 / 链接，三选一</span></div>
-<div class="tabs">
-<div class="tab on" data-mode="image">照片</div>
-<div class="tab" data-mode="video">视频文件</div>
-<div class="tab" data-mode="link">视频链接</div>
+<div class="tabs" role="tablist" aria-label="选择输入类型">
+<div class="tab on" data-mode="image" role="tab" aria-selected="true" tabindex="0">照片</div>
+<div class="tab" data-mode="video" role="tab" aria-selected="false" tabindex="0">视频文件</div>
+<div class="tab" data-mode="link" role="tab" aria-selected="false" tabindex="0">视频链接</div>
 </div>
 
 <div id="pane-image">
-<div class="drop" id="dropImg">点击选择照片（JPG / PNG / WEBP）<input type="file" id="fileImg" accept="image/*"></div>
+<div class="drop" id="dropImg" role="button" tabindex="0" aria-label="选择照片文件">点击选择照片（JPG / PNG / WEBP）<input type="file" id="fileImg" accept="image/*" aria-label="选择照片文件"></div>
 </div>
 
 <div id="pane-video" style="display:none">
-<div class="drop" id="dropVid">点击选择视频（MP4 / MOV），选好后自动抽帧<input type="file" id="fileVid" accept="video/*"></div>
+<div class="drop" id="dropVid" role="button" tabindex="0" aria-label="选择视频文件">点击选择视频（MP4 / MOV），选好后自动抽帧<input type="file" id="fileVid" accept="video/*" aria-label="选择视频文件"></div>
 <video id="vid" controls playsinline style="display:none"></video>
 <div class="acts" id="vidActs" style="display:none">
 <button class="ghost" id="btnGrab">把当前画面补抓一帧</button>
@@ -106,7 +116,7 @@ footer{margin-top:56px;border-top:1px solid var(--edge);padding-top:16px;display
 </div>
 
 <div id="pane-link" style="display:none">
-<label>抖音 / 小红书 / 其他平台的视频或图文链接</label>
+<label for="linkUrl">抖音 / 小红书 / 其他平台的视频或图文链接</label>
 <input type="url" id="linkUrl" placeholder="把链接粘贴到这里">
 <div class="acts"><button id="btnLink">读取链接</button></div>
 <div class="note" id="linkStatus"></div>
@@ -120,8 +130,8 @@ footer{margin-top:56px;border-top:1px solid var(--edge);padding-top:16px;display
 <section>
 <div class="station-head"><span class="station-no">No.2</span><h2>配液</h2><span class="station-note">接口三样，缺一不可</span></div>
 <div class="row">
-<div><label>接口地址（OpenAI 兼容，以 /v1 结尾）</label><input type="text" id="apiBase" placeholder="例如 https://api.openai.com/v1 或你的中转站地址"></div>
-<div><label>模型（要带视觉能力，先填地址和密钥，再拉取列表来选）</label>
+<div><label for="apiBase">接口地址（OpenAI 兼容，以 /v1 结尾）</label><input type="text" id="apiBase" placeholder="例如 https://api.openai.com/v1 或你的中转站地址"></div>
+<div><label for="apiModelSelect">模型（要带视觉能力，先填地址和密钥，再拉取列表来选）</label>
       <div style="display:flex;gap:8px">
         <select id="apiModelSelect" style="flex:1;border:1px solid var(--edge);background:var(--room2);padding:10px 12px;font-size:14px;color:var(--bone);border-radius:2px;font-family:inherit"><option value="">（从下面直接选常用模型，或点右侧拉取接口的全部模型）</option></select>
         <button class="ghost" id="btnModels" type="button">拉取模型列表</button>
@@ -130,14 +140,14 @@ footer{margin-top:56px;border-top:1px solid var(--edge);padding-top:16px;display
       <div class="note" id="modelStatus"></div>
     </div>
 </div>
-<label>API 密钥</label>
+<label for="apiKey">API 密钥</label>
 <input type="password" id="apiKey" placeholder="只保存在你这台设备的浏览器里，不会上传到任何别的地方">
 <div class="note">设置只存在本机浏览器（localStorage），这个页面本身不收集、不转发你的密钥。</div>
 </section>
 
 <section>
 <div class="station-head"><span class="station-no">No.3</span><h2>显影</h2><span class="station-note">结果会印在相纸上</span></div>
-<label>补充要求（可空）</label>
+<label for="extra">补充要求（可空）</label>
 <textarea id="extra" placeholder="例如：重点拆运镜；我要用在即梦里；人物是重点，配饰逐项列全……"></textarea>
 <div class="acts">
 <button id="btnRun">开始反提取</button>
@@ -213,8 +223,16 @@ return;
 st.textContent = '拉取失败：' + lastErr + '。有些中转站不开放模型列表接口，不影响使用——左边下拉里选一个常用模型（比如 gpt-4o）就行，前提是你的中转站支持它。';
 };
 
+
+// 键盘可达：回车/空格也能触发装片区与页签
+[['#dropImg', '#fileImg'], ['#dropVid', '#fileVid']].forEach(([d, f]) => {
+const el = document.querySelector(d);
+el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); document.querySelector(f).click(); }});
+});
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t.click(); }}));
+
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
-document.querySelectorAll('.tab').forEach(x => x.classList.remove('on'));
+document.querySelectorAll('.tab').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-selected', 'false'); }); t.setAttribute('aria-selected', 'true');
 t.classList.add('on'); mode = t.dataset.mode;
 ['image','video','link'].forEach(m => $('#pane-' + m).style.display = m === mode? '': 'none');
 }));
@@ -224,8 +242,8 @@ framesEl.innerHTML = '';
 stripEl.classList.toggle('show', frames.length > 0);
 frames.forEach((f, i) => {
 const d = document.createElement('div'); d.className = 'frame';
-d.innerHTML = '<img src="' + f.dataUrl + '"><span class="t">F.' + String(i + 1).padStart(2, '0') + ' · ' + f.label + '</span>';
-const x = document.createElement('button'); x.className = 'x'; x.textContent = '×';
+d.innerHTML = '<img alt="已装入的画面帧" src="' + f.dataUrl + '"><span class="t">F.' + String(i + 1).padStart(2, '0') + ' · ' + f.label + '</span>';
+const x = document.createElement('button'); x.className = 'x'; x.textContent = '×'; x.setAttribute('aria-label', '去掉这一帧');
 x.onclick = () => { frames.splice(i, 1); renderFrames();};
 d.appendChild(x); framesEl.appendChild(d);
 });
