@@ -47,8 +47,8 @@ input:focus,textarea:focus{outline:1px solid var(--safe);outline-offset:0;border
 textarea{min-height:72px;resize:vertical}
 .row{display:flex;gap:14px;flex-wrap:wrap}
 .row>div{flex:1;min-width:210px}
-button{background:var(--safe);color:#FFF6EA;border:none;padding:11px 22px;font-size:14px;letter-spacing:.14em;cursor:pointer;border-radius:2px;font-family:inherit;font-weight:600}
-button:hover{background:#C93A20}
+button{background:#A9321B;color:#FFF6EA;border:none;padding:11px 22px;font-size:14px;letter-spacing:.14em;cursor:pointer;border-radius:2px;font-family:inherit;font-weight:600}
+button:hover{background:#8F2A16}
 button.ghost{background:transparent;color:var(--bone);border:1px solid var(--edge)}
 button.ghost:hover{border-color:var(--safe);color:var(--safe);background:transparent}
 button:disabled{opacity:.4;cursor:not-allowed}
@@ -94,6 +94,7 @@ footer{margin-top:56px;border-top:1px solid var(--edge);padding-top:16px;display
 <p class="lede">给它一张照片、一段视频，或一条视频链接。它逐帧看完，<b>反推出能直接拿去生成的提示词</b>——主体、服装配饰、场景、光线、运镜逐项拆清；看不清的地方标“推测”，不编。</p>
 </header>
 
+<main>
 <section>
 <div class="station-head"><span class="station-no">No.1</span><h2>装片</h2><span class="station-note">照片 / 视频 / 链接，三选一</span></div>
 <div class="tabs" role="tablist" aria-label="选择输入类型">
@@ -157,6 +158,7 @@ footer{margin-top:56px;border-top:1px solid var(--edge);padding-top:16px;display
 <div class="status" id="status"></div>
 <div class="out" id="output"></div>
 </section>
+</main>
 
 <footer><span>PROMPT LENS · 暗房出品</span><span>反提取结果请先核对“不确定项”再使用</span></footer>
 </div>
